@@ -192,15 +192,15 @@ process CALL_FREEBAYES{
 	def bams= bam_files.collect{ "'${it}'"  }.join(' ')
 
 	"""
-	samtools faidx refidx/reference.fa
+    set -euo pipefail
 
-	freebayes -f refidx/reference.fa -p 1 ${bam_files.join}(' ')} \
-		| bgzip -c > freebayes.raw.vcf.gz
+	freebayes -f refidx/reference.fa -p 1 ${bams} | bgzip -c > freebayes.raw.vcf.gz
 
-	bcftools reheader \
-		-f refidx/reference.fa.fai \
-		-o freebayes.reheadered.vcf.gz \
+	bcftools reheader -f refidx/reference.fa.fai -o freebayes.reheadered.vcf.gz freebayes.raw.vcf.gz
 
+    bcftools norm -f refidx/reference.fa -Ou freebayes.reheadered.vcf.gz | bcftools sort -Oz -o freebayes.vcf.gz
+
+    bcftools index --csi freebayes.vcf.gz
 	"""
  
 }
@@ -291,7 +291,7 @@ process UNIQUE_VARIANTS{
 	"""
 	
 	unique_variants.py \\
-		--vcf '{vcf}'
+		--vcf '${vcf}' \\
 		--min-depth ${params.min_depth} \\
 		--min-qual ${params.min_qual} \\
 		--min-alt-fraction ${params.min_alt_fraction} \\
