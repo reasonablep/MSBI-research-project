@@ -79,12 +79,12 @@ process INDEX_REFERENCE{
 	input:
 	path fasta
 	output:
-	path 'refidx"
+	path 'refidx'
 	script:
 
 	"""
 	mkdir refidx
-	cp "${fasta}" refidx/reference.fa
+	cp ${fasta} refidx/reference.fa
 	bwa index refidx/reference.fa
 	samtools faidx refidx/reference.fa
 	"""
@@ -111,11 +111,11 @@ process ALIGN{
 
 	"""
 	bwa mem -t ${task.cpus} \\
-		-R '@RG\\tID:${sample}\\tSM:${sample}\\tPL:ILLUMINA' refidx/reference.fa '${r1}' '${r2}' samtools sort -n -m 256M -o names.bam -
+		-R '@RG\\tID:${sample}\\tSM:${sample}\\tPL:ILLUMINA' refidx/reference.fa '${r1}' '${r2}' | samtools sort -n -m 256M -o names.bam -
 	samtools fixmate -m names.bam mates.bam
 	samtools sort -m 256M -o sorted.bam mates.bam
 
-	samtools markdup -s -f '${sample}.markdup.txt sorted.bam '${sample}.bam'
+	samtools markdup -s -f '${sample}.markdup.txt' sorted.bam '${sample}.bam'
 
 	samtools index '${sample}.bam'
 
@@ -176,7 +176,7 @@ process CALL_FREEBAYES{
 
 	label 'call'
 
-	publishDir "{params.outdir}/freebayes" mode: 'copy'
+	publishDir "${params.outdir}/freebayes", mode: 'copy'
 	
 	input:
 	tuple path(bam_files), path(bai_files)
@@ -184,7 +184,7 @@ process CALL_FREEBAYES{
 
 	output:
 	tuple path('freebayes.vcf.gz'),
-		path('freebayes.vcf.gz.csi')
+		path('freebayes.vcf.gz.csi'),
 		emit: vcf
 
 	 
@@ -192,11 +192,14 @@ process CALL_FREEBAYES{
 	def bams= bam_files.collect{ "'${it}'"  }.join(' ')
 
 	"""
-	
-	freebayes -f refidx/reference.fa -p 1 ${bams} \
-		| bcftools norm -f refidx/reference.fa -Ou \
-		| bcftools sort -Oz -o freebayes.vcf.gz
-		| bcftools index --csi freebayes.vcf.gz
+	samtools faidx refidx/reference.fa
+
+	freebayes -f refidx/reference.fa -p 1 ${bam_files.join}(' ')} \
+		| bgzip -c > freebayes.raw.vcf.gz
+
+	bcftools reheader \
+		-f refidx/reference.fa.fai \
+		-o freebayes.reheadered.vcf.gz \
 
 	"""
  
@@ -244,19 +247,16 @@ process ANNOTATE{
 	publishDir "${params.outdir}/annotation", mode: 'copy'
 
 	input:
-
 	tuple path(vcf), path(csi)
 	path annotation_db
 
 	output:
-
 	tuple path('cohort.annotated.vcf.gz'),
-		path('cohort.annotated.vcf.gz.csi')
+		path('cohort.annotated.vcf.gz.csi'),
 		emit: vcf
 
-	path 'snpeff_summary.html', emit: report
-		optional: true,
-		emit: genes
+	path 'snpeff_summary.html', emit: report,
+		optional: true
 
 	script:
 	def heapMb = (task.memory.toMega()*0.75) as int
@@ -381,7 +381,7 @@ workflow {
 						
 			}
 
-			FASTQC(read_ch)
+			FASTQC(reads_ch)
 			INDEX_REFERENCE(fasta)
 			ALIGN(reads_ch, INDEX_REFERENCE.out)
 			
@@ -390,7 +390,7 @@ workflow {
 				.map{ rows->
 					
 					if(rows.size() <2){
-					error 'At least two samples required for strain-unique comparison
+					error 'At least two samples required for strain-unique comparison'
 					}
 
 					def ordered = rows.sort {a, b -> 

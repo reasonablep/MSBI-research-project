@@ -1,0 +1,154 @@
+Nov-09 18:44:43.116 [main] DEBUG nextflow.cli.Launcher - $> nextflow run main.single_sample_test.nf -profile local --reads 'reads/test/test_data_10k/SRR1797937_{1,2}.fastq.gz' --reference 'references/OR74A_NC12/GCF 000182925.2 NC12 Genomic.fna' --outdir results/test_10k -resume
+Nov-09 18:44:43.155 [main] DEBUG nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.10.0
+Nov-09 18:44:43.173 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /Users/petermartinez/Documents/CS297/neurospora_project/nextflow.config
+Nov-09 18:44:43.175 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /Users/petermartinez/Documents/CS297/neurospora_project/nextflow.config
+Nov-09 18:44:43.186 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `local`
+Nov-09 18:44:43.415 [main] DEBUG nextflow.config.ConfigBuilder - Available config profiles: [slurm, test, local]
+Nov-09 18:44:43.449 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/Users/petermartinez/.nextflow/plugins; core-plugins: nf-amazon@3.4.1,nf-azure@1.20.2,nf-cloudcache@0.5.0,nf-codecommit@0.5.0,nf-console@1.3.0,nf-google@1.23.3,nf-k8s@1.2.2,nf-tower@1.17.1,nf-wave@1.16.1
+Nov-09 18:44:43.454 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Nov-09 18:44:43.455 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Nov-09 18:44:43.456 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
+Nov-09 18:44:43.462 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+Nov-09 18:44:43.549 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Nov-09 18:44:43.550 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Nov-09 18:44:43.550 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+Nov-09 18:44:43.559 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /Users/petermartinez/.nextflow/secrets/store.json
+Nov-09 18:44:43.560 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@5762658b] - activable => nextflow.secret.LocalSecretsProvider@5762658b
+Nov-09 18:44:43.561 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 by global default
+Nov-09 18:44:43.569 [main] DEBUG nextflow.cli.CmdRun - Launching `main.single_sample_test.nf` [confident_poincare] DSL2 - revision: 75dada4181
+Nov-09 18:44:43.593 [main] DEBUG nextflow.Session - Session UUID: 7b6b29fd-07e3-41db-8194-b32de77546a6
+Nov-09 18:44:43.593 [main] DEBUG nextflow.Session - Run name: confident_poincare
+Nov-09 18:44:43.593 [main] DEBUG nextflow.Session - Executor pool size: 8
+Nov-09 18:44:43.597 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Nov-09 18:44:43.599 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Nov-09 18:44:43.619 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 25.10.0 build 10289
+  Created: 22-10-2025 16:26 UTC (09:26 PDT)
+  System: Mac OS X 26.5.1
+  Runtime: Groovy 4.0.28 on OpenJDK 64-Bit Server VM 17.0.18+8-LTS
+  Encoding: UTF-8 (UTF-8)
+  Process: 7294@Peters-MacBook-Air.local [127.0.0.1]
+  CPUs: 8 - Mem: 8 GB (90.6 MB) - Swap: 1 GB (610.2 MB)
+Nov-09 18:44:43.629 [main] DEBUG nextflow.Session - Work-dir: /Users/petermartinez/Documents/CS297/neurospora_project/work [Mac OS X]
+Nov-09 18:44:43.636 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Nov-09 18:44:43.640 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Nov-09 18:44:43.641 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+Nov-09 18:44:43.655 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Nov-09 18:44:43.660 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 9; maxThreads: 1000
+Nov-09 18:44:43.702 [main] DEBUG nextflow.Session - Session start
+Nov-09 18:44:44.305 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Nov-09 18:44:44.390 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Nov-09 18:44:44.390 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Nov-09 18:44:44.394 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+Nov-09 18:44:44.396 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=2; memory=4 GB; capacity=1; pollInterval=100ms; dumpInterval=5m
+Nov-09 18:44:44.397 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+Nov-09 18:44:44.407 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'FASTQC': maxForks=1; fair=false; array=0
+Nov-09 18:44:44.420 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Nov-09 18:44:44.420 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Nov-09 18:44:44.420 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'INDEX_REFERENCE': maxForks=1; fair=false; array=0
+Nov-09 18:44:44.424 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Nov-09 18:44:44.424 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Nov-09 18:44:44.424 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ALIGN': maxForks=1; fair=false; array=0
+Nov-09 18:44:44.442 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Nov-09 18:44:44.442 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Nov-09 18:44:44.442 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'CALL_VARIANTS': maxForks=1; fair=false; array=0
+Nov-09 18:44:44.444 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: FASTQC, ANNOTATE, BUILD_SNPEFF, ALIGN, DOWNLOAD_SRA, UNIQUE_VARIANTS, SRA_TO_FASTQ, CALL_VARIANTS, INDEX_REFERENCE
+Nov-09 18:44:44.445 [main] DEBUG nextflow.Session - Igniting dataflow network (6)
+Nov-09 18:44:44.448 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > FASTQC
+Nov-09 18:44:44.448 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: reads/test/test_data_10k/; pattern: SRR1797937_{1,2}.fastq.gz; options: [checkIfExists:true]
+Nov-09 18:44:44.448 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > INDEX_REFERENCE
+Nov-09 18:44:44.449 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ALIGN
+Nov-09 18:44:44.449 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > CALL_VARIANTS
+Nov-09 18:44:44.450 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_37ca132ff7c71d3e: /Users/petermartinez/Documents/CS297/neurospora_project/main.single_sample_test.nf
+Nov-09 18:44:44.450 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Nov-09 18:44:44.450 [main] DEBUG nextflow.Session - Session await
+Nov-09 18:44:44.535 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [50/b79612] Cached process > INDEX_REFERENCE
+Nov-09 18:44:44.535 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [72/2f0ea9] Cached process > FASTQC (SRR1797937)
+Nov-09 18:44:44.567 [Actor Thread 6] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Nov-09 18:44:44.593 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Nov-09 18:44:44.594 [Task submitter] INFO  nextflow.Session - [8c/2700af] Submitted process > ALIGN (SRR1797937)
+Nov-09 18:44:45.668 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 3; name: ALIGN (SRR1797937); status: COMPLETED; exit: 1; error: -; workDir: /Users/petermartinez/Documents/CS297/neurospora_project/work/8c/2700af9a7d617830fd209b36c37988]
+Nov-09 18:44:45.668 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Nov-09 18:44:45.672 [TaskFinalizer-1] DEBUG nextflow.processor.TaskProcessor - Handling unexpected condition for
+  task: name=ALIGN (SRR1797937); work-dir=/Users/petermartinez/Documents/CS297/neurospora_project/work/8c/2700af9a7d617830fd209b36c37988
+  error [nextflow.exception.ProcessFailedException]: Process `ALIGN (SRR1797937)` terminated with an error exit status (1)
+Nov-09 18:44:45.680 [TaskFinalizer-1] ERROR nextflow.processor.TaskProcessor - Error executing process > 'ALIGN (SRR1797937)'
+
+Caused by:
+  Process `ALIGN (SRR1797937)` terminated with an error exit status (1)
+
+
+Command executed:
+
+  bwa mem -t 1 \
+  	-R '@RG\tID:SRR1797937\tSM:SRR1797937\tPL:ILLUMINA' \
+  	refidx/reference.fa 'SRR1797937_1.fastq.gz' 'SRR1797937_2.fastq.gz' \
+  	| samtools sort -n -m 256M -o names.bam -
+  samtools fixmate -m names.bam mates.bam
+  samtools sort -m 256M -o sorted.bam mates.bam
+  
+  samtools markdup -s \
+  	-f 'SRR1797937.markdup.txt' \
+  	sorted.bam 'SRR1797937.bam'
+  
+  samtools index 'SRR1797937.bam'
+  
+  samtools flagstat 'SRR1797937.bam' \ 
+  	> 'SRR1797937.flagstat.txt'
+
+Command exit status:
+  1
+
+Command output:
+  (empty)
+
+Command error:
+  [M::bwa_idx_load_from_disk] read 0 ALT contigs
+  [M::process] read 20000 sequences (2000000 bp)...
+  [M::mem_pestat] # candidate unique pairs for (FF, FR, RF, RR): (0, 9221, 0, 0)
+  [M::mem_pestat] skip orientation FF as there are not enough pairs
+  [M::mem_pestat] analyzing insert size distribution for orientation FR...
+  [M::mem_pestat] (25, 50, 75) percentile: (277, 328, 404)
+  [M::mem_pestat] low and high boundaries for computing mean and std.dev: (23, 658)
+  [M::mem_pestat] mean and std.dev: (344.29, 94.56)
+  [M::mem_pestat] low and high boundaries for proper pairs: (1, 785)
+  [M::mem_pestat] skip orientation RF as there are not enough pairs
+  [M::mem_pestat] skip orientation RR as there are not enough pairs
+  [M::mem_process_seqs] Processed 20000 reads in 0.693 CPU sec, 0.693 real sec
+  [main] Version: 0.7.19-r1273
+  [main] CMD: bwa mem -t 1 -R @RG\tID:SRR1797937\tSM:SRR1797937\tPL:ILLUMINA refidx/reference.fa SRR1797937_1.fastq.gz SRR1797937_2.fastq.gz
+  [main] Real time: 0.748 sec; CPU: 0.730 sec
+  Usage: samtools flagstat [options] <in.bam>
+        --input-fmt-option OPT[=VAL]
+                 Specify a single input file format option in the form
+                 of OPTION or OPTION=VALUE
+    -@, --threads INT
+                 Number of additional threads to use [0]
+        --verbosity INT
+                 Set level of verbosity
+  
+  See https://www.htslib.org/doc/samtools.html#GLOBAL_COMMAND_OPTIONS
+  for more details.
+    -O, --output-fmt FORMAT[,OPT[=VAL]]...
+                 Specify output format (json, tsv)
+
+Work dir:
+  /Users/petermartinez/Documents/CS297/neurospora_project/work/8c/2700af9a7d617830fd209b36c37988
+
+Tip: you can try to figure out what's wrong by changing to the process work dir and showing the script file named `.command.sh`
+Nov-09 18:44:45.683 [TaskFinalizer-1] DEBUG nextflow.Session - Session aborted -- Cause: Process `ALIGN (SRR1797937)` terminated with an error exit status (1)
+Nov-09 18:44:45.690 [TaskFinalizer-1] DEBUG nextflow.Session - The following nodes are still active:
+[process] CALL_VARIANTS
+  status=ACTIVE
+  port 0: (value) bound ; channel: -
+  port 1: (value) bound ; channel: refidx
+  port 2: (cntrl) -     ; channel: $
+
+Nov-09 18:44:45.695 [TaskFinalizer-1] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=0; failedCount=1; ignoredCount=0; cachedCount=2; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=0ms; failedDuration=1.1s; cachedDuration=18.6s;loadCpus=0; loadMemory=0; peakRunning=1; peakCpus=1; peakMemory=1 GB; ]
+Nov-09 18:44:45.763 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+Nov-09 18:44:45.899 [main] DEBUG nextflow.Session - Session await > all processes finished
+Nov-09 18:44:45.899 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Nov-09 18:44:45.900 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=0; failedCount=1; ignoredCount=0; cachedCount=2; pendingCount=1; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=0ms; failedDuration=1.1s; cachedDuration=18.6s;loadCpus=0; loadMemory=0; peakRunning=1; peakCpus=1; peakMemory=1 GB; ]
+Nov-09 18:44:45.903 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Nov-09 18:44:45.909 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye

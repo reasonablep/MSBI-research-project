@@ -1,0 +1,140 @@
+Nov-09 17:41:40.583 [main] DEBUG nextflow.cli.Launcher - $> nextflow run main.single_sample_test.nf -profile local --reads 'reads/test/test_data_10k/SRR1797937_{1,2}.fastq.gz' --reference 'references/OR74A_NC12/GCF 000182925.2 NC12 Genomic.fna' --outdir results/test_10k -resume
+Nov-09 17:41:40.618 [main] DEBUG nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.10.0
+Nov-09 17:41:40.634 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /Users/petermartinez/Documents/CS297/neurospora_project/nextflow.config
+Nov-09 17:41:40.635 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /Users/petermartinez/Documents/CS297/neurospora_project/nextflow.config
+Nov-09 17:41:40.646 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `local`
+Nov-09 17:41:40.857 [main] DEBUG nextflow.config.ConfigBuilder - Available config profiles: [slurm, test, local]
+Nov-09 17:41:40.883 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/Users/petermartinez/.nextflow/plugins; core-plugins: nf-amazon@3.4.1,nf-azure@1.20.2,nf-cloudcache@0.5.0,nf-codecommit@0.5.0,nf-console@1.3.0,nf-google@1.23.3,nf-k8s@1.2.2,nf-tower@1.17.1,nf-wave@1.16.1
+Nov-09 17:41:40.888 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Nov-09 17:41:40.888 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Nov-09 17:41:40.889 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
+Nov-09 17:41:40.894 [main] DEBUG nextflow.util.RetryConfig - Missing nextflow session - using default retry config
+Nov-09 17:41:40.949 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Nov-09 17:41:40.950 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Nov-09 17:41:40.950 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+Nov-09 17:41:40.956 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /Users/petermartinez/.nextflow/secrets/store.json
+Nov-09 17:41:40.958 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@73ae0257] - activable => nextflow.secret.LocalSecretsProvider@73ae0257
+Nov-09 17:41:40.959 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 by global default
+Nov-09 17:41:40.966 [main] DEBUG nextflow.cli.CmdRun - Launching `main.single_sample_test.nf` [stupefied_fourier] DSL2 - revision: 9efed117ed
+Nov-09 17:41:40.985 [main] DEBUG nextflow.Session - Session UUID: 7b6b29fd-07e3-41db-8194-b32de77546a6
+Nov-09 17:41:40.985 [main] DEBUG nextflow.Session - Run name: stupefied_fourier
+Nov-09 17:41:40.985 [main] DEBUG nextflow.Session - Executor pool size: 8
+Nov-09 17:41:40.989 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Nov-09 17:41:40.991 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Nov-09 17:41:41.005 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 25.10.0 build 10289
+  Created: 22-10-2025 16:26 UTC (09:26 PDT)
+  System: Mac OS X 26.5.1
+  Runtime: Groovy 4.0.28 on OpenJDK 64-Bit Server VM 17.0.18+8-LTS
+  Encoding: UTF-8 (UTF-8)
+  Process: 6969@Peters-MacBook-Air.local [127.0.0.1]
+  CPUs: 8 - Mem: 8 GB (232 MB) - Swap: 1 GB (610.2 MB)
+Nov-09 17:41:41.015 [main] DEBUG nextflow.Session - Work-dir: /Users/petermartinez/Documents/CS297/neurospora_project/work [Mac OS X]
+Nov-09 17:41:41.021 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Nov-09 17:41:41.024 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Nov-09 17:41:41.025 [main] DEBUG nextflow.Session - Observer factory (v2): DefaultObserverFactory
+Nov-09 17:41:41.040 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Nov-09 17:41:41.043 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 9; maxThreads: 1000
+Nov-09 17:41:41.077 [main] DEBUG nextflow.Session - Session start
+Nov-09 17:41:41.498 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Nov-09 17:41:41.583 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Nov-09 17:41:41.583 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Nov-09 17:41:41.587 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+Nov-09 17:41:41.589 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=2; memory=4 GB; capacity=1; pollInterval=100ms; dumpInterval=5m
+Nov-09 17:41:41.590 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+Nov-09 17:41:41.599 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'FASTQC': maxForks=1; fair=false; array=0
+Nov-09 17:41:41.610 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Nov-09 17:41:41.611 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Nov-09 17:41:41.611 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'INDEX_REFERENCE': maxForks=1; fair=false; array=0
+Nov-09 17:41:41.615 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Nov-09 17:41:41.615 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Nov-09 17:41:41.616 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ALIGN': maxForks=1; fair=false; array=0
+Nov-09 17:41:41.624 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Nov-09 17:41:41.624 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Nov-09 17:41:41.624 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'CALL_VARIANTS': maxForks=1; fair=false; array=0
+Nov-09 17:41:41.626 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: FASTQC, ANNOTATE, BUILD_SNPEFF, ALIGN, DOWNLOAD_SRA, UNIQUE_VARIANTS, SRA_TO_FASTQ, CALL_VARIANTS, INDEX_REFERENCE
+Nov-09 17:41:41.627 [main] DEBUG nextflow.Session - Igniting dataflow network (6)
+Nov-09 17:41:41.629 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: reads/test/test_data_10k/; pattern: SRR1797937_{1,2}.fastq.gz; options: [checkIfExists:true]
+Nov-09 17:41:41.630 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > FASTQC
+Nov-09 17:41:41.630 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > INDEX_REFERENCE
+Nov-09 17:41:41.630 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ALIGN
+Nov-09 17:41:41.630 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > CALL_VARIANTS
+Nov-09 17:41:41.631 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_a39e9ee3860cbb34: /Users/petermartinez/Documents/CS297/neurospora_project/main.single_sample_test.nf
+Nov-09 17:41:41.631 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Nov-09 17:41:41.631 [main] DEBUG nextflow.Session - Session await
+Nov-09 17:41:41.693 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [72/2f0ea9] Cached process > FASTQC (SRR1797937)
+Nov-09 17:41:41.706 [Actor Thread 6] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Nov-09 17:41:41.719 [Task submitter] DEBUG n.executor.local.LocalTaskHandler - Launch cmd line: /bin/bash -ue .command.run
+Nov-09 17:41:41.720 [Task submitter] INFO  nextflow.Session - [94/9d0f1e] Submitted process > INDEX_REFERENCE
+Nov-09 17:41:41.752 [Task monitor] DEBUG n.processor.TaskPollingMonitor - Task completed > TaskHandler[id: 1; name: INDEX_REFERENCE; status: COMPLETED; exit: 1; error: -; workDir: /Users/petermartinez/Documents/CS297/neurospora_project/work/94/9d0f1edf967100057a315d98cbbd69]
+Nov-09 17:41:41.752 [Task monitor] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'TaskFinalizer' minSize=10; maxSize=24; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Nov-09 17:41:41.756 [TaskFinalizer-1] DEBUG nextflow.processor.TaskProcessor - Handling unexpected condition for
+  task: name=INDEX_REFERENCE; work-dir=/Users/petermartinez/Documents/CS297/neurospora_project/work/94/9d0f1edf967100057a315d98cbbd69
+  error [nextflow.exception.ProcessFailedException]: Process `INDEX_REFERENCE` terminated with an error exit status (1)
+Nov-09 17:41:41.764 [TaskFinalizer-1] ERROR nextflow.processor.TaskProcessor - Error executing process > 'INDEX_REFERENCE'
+
+Caused by:
+  Process `INDEX_REFERENCE` terminated with an error exit status (1)
+
+
+Command executed:
+
+  mkdir refidx
+  cp "GCF\ 000182925.2\ NC12\ Genomic.fna" refidx/reference.fa
+  bwa index refidx/reference.fa
+  samtools faidx refidx/reference.fa
+
+Command exit status:
+  1
+
+Command output:
+  (empty)
+
+Command error:
+  cp: cannot stat 'GCF\ 000182925.2\ NC12\ Genomic.fna': No such file or directory
+
+Work dir:
+  /Users/petermartinez/Documents/CS297/neurospora_project/work/94/9d0f1edf967100057a315d98cbbd69
+
+Tip: when you have fixed the problem you can continue the execution adding the option `-resume` to the run command line
+Nov-09 17:41:41.767 [main] DEBUG nextflow.Session - Session await > all processes finished
+Nov-09 17:41:41.768 [TaskFinalizer-1] DEBUG nextflow.Session - Session aborted -- Cause: Process `INDEX_REFERENCE` terminated with an error exit status (1)
+Nov-09 17:41:41.778 [TaskFinalizer-1] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=0; failedCount=1; ignoredCount=0; cachedCount=1; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=0ms; failedDuration=10ms; cachedDuration=4.6s;loadCpus=0; loadMemory=0; peakRunning=1; peakCpus=1; peakMemory=1 GB; ]
+Nov-09 17:41:41.847 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+Nov-09 17:41:41.847 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Nov-09 17:41:41.848 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=0; failedCount=1; ignoredCount=0; cachedCount=1; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=0ms; failedDuration=10ms; cachedDuration=4.6s;loadCpus=0; loadMemory=0; peakRunning=1; peakCpus=1; peakMemory=1 GB; ]
+Nov-09 17:41:41.848 [TaskFinalizer-1] DEBUG nextflow.Session - null
+java.lang.InterruptedException: null
+	at java.base/java.lang.Object.wait(Native Method)
+	at java.base/java.lang.Thread.join(Thread.java:1313)
+	at java.base/java.lang.Thread.join(Thread.java:1381)
+	at nextflow.trace.AnsiLogObserver.onFlowComplete(AnsiLogObserver.groovy:520)
+	at nextflow.Session$_notifyFlowComplete_lambda39.doCall(Session.groovy:1121)
+	at nextflow.Session.notifyEvent(Session.groovy:1151)
+	at nextflow.Session.notifyFlowComplete(Session.groovy:1121)
+	at nextflow.Session.shutdown0(Session.groovy:779)
+	at nextflow.Session.abort(Session.groovy:834)
+	at nextflow.Session.fault(Session.groovy:796)
+	at nextflow.processor.TaskPollingMonitor.finalizeTask(TaskPollingMonitor.groovy:753)
+	at nextflow.processor.TaskPollingMonitor.safeFinalizeTask(TaskPollingMonitor.groovy:736)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+	at groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1339)
+	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1094)
+	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+	at org.codehaus.groovy.runtime.InvokerHelper.invokePogoMethod(InvokerHelper.java:645)
+	at org.codehaus.groovy.runtime.InvokerHelper.invokeMethod(InvokerHelper.java:628)
+	at org.codehaus.groovy.runtime.InvokerHelper.invokeMethodSafe(InvokerHelper.java:82)
+	at nextflow.processor.TaskPollingMonitor$_checkTaskStatus_lambda8.doCall(TaskPollingMonitor.groovy:726)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Nov-09 17:41:41.979 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Nov-09 17:41:41.986 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye

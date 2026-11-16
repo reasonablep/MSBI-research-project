@@ -1,31 +1,28 @@
 #!/bin/bash
 #SBATCH --job-name=ncrassa-nextflow
-#SBATCH --partition=PARTITION_NAME
-#SBATCH --cpus-per-task=1
-#SBATCH --mem=4G
+#SBATCH --partition=nodes
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=8G
 #SBATCH --time=24:00:00
 #SBATCH --output=nextflow-%j.log
-
-#Need to replace PARTITION_NAME above and below
 
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?This script must be submitted from the project directory}"
 
-export NF_PARTITION="PARTITION_NAME"
+export NF_PARTITION="nodes"
 
-# Need to replace below with cluster's module names
-
-module load nextflow
-module load sra-toolkit
-module load fastqc
+module load miniconda3
+source /opt/Miniconda3/Miniconda3-py313_25.11.1-1/etc/profile.d/conda.sh
+conda activate nspora
 
 mkdir -p reports/execution
 
 nextflow run main.nf \
 	-profile slurm \
-	--runs runs.txt \
+	--reads 'reads/fastq/*_{1,2}.fastq.gz' \
+	--reference 'references/OR74A_NC12/GCF 000182925.2 NC12 Genomic.fna' \
 	--outdir results \
-	-work-dir PATH
-	-with-report PATH
-	-with trace PATH
+	-work-dir "$PWD/work" \
+	-with-report reports/execution/report.html \
+	-with-trace reports/execution/trace.txt \
 	-resume

@@ -172,6 +172,37 @@ process CALL_VARIANTS{
 
 }
 
+process CALL_FREEBAYES{
+
+        label 'call'
+
+        publishDir "${params.outdir}/freebayes", mode: 'copy'
+
+        input:
+        tuple path(bam_files), path(bai_files)
+        path refidx
+
+        output:
+        tuple path('freebayes.vcf.gz'),
+                path('freebayes.vcf.gz.csi'),
+                emit: vcf
+
+
+        script:
+        def bams= bam_files.collect{ "'${it}'"  }.join(' ')
+
+        """
+
+        freebayes -f refidx/reference.fa -p 1 ${bams} \
+                | bcftools norm -f refidx/reference.fa -Ou \
+                | bcftools sort -Oz -o freebayes.vcf.gz
+                
+		bcftools index --csi freebayes.vcf.gz
+
+        """
+
+}
+
 process BUILD_SNPEFF{
 
 	label 'annotation'
@@ -372,7 +403,7 @@ workflow {
 
 				}
 			CALL_VARIANTS(cohort, INDEX_REFERENCE.out)
-			
+			CALL_FREEBAYES(cohort, INDEX_REFERENCE.out)			
 			if (params.gff){
 				BUILD_SNPEFF(
 					fasta,
