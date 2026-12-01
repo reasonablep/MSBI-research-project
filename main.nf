@@ -301,6 +301,32 @@ process UNIQUE_VARIANTS{
 }
 
 
+process REPORT_INTERVAL_VARIANTS{
+
+    tag "${caller}"
+    publishDir "${params.outdir}/intervals", mode:'copy'
+
+    input: 
+    tuple val(caller), path(vcf)
+    path intervals
+
+    output:
+    path "${caller}.interval_overlap.vcf", emit overlap_vcf
+
+    script:
+
+    """
+    bedtools intersect \
+    -a "${vcf}" \
+    -b "${intervals}" \
+    -u \
+    -header \
+    > "${caller}.interval_overlap.vcf"
+
+    """
+}
+
+
 workflow {
 	if (params.help){
 
