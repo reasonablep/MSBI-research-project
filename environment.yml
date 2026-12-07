@@ -14,3 +14,4 @@ dependencies:
   - bcftools>=1.19,<2
   - sra-tools>=3.2,<4
   - snpeff>=5.1,<5.3
+  - vt=2015.11.10

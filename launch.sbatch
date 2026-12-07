@@ -22,7 +22,9 @@ nextflow run main.nf \
 	--reads 'reads/fastq/*_{1,2}.fastq.gz' \
 	--reference 'references/OR74A_NC12/GCF 000182925.2 NC12 Genomic.fna' \
 	--outdir results \
+    --interval_bed trp3.bed \
+    --decompose_mnps true \
 	-work-dir "$PWD/work" \
-	-with-report reports/execution/report.html \
-	-with-trace reports/execution/trace.txt \
-	-resume
+	-with-report "reports/execution/report-${SLURM_JOB_ID}.html" \
+    -with-trace "reports/execution/trace-${SLURM_JOB_ID}.txt" \
+    -resume

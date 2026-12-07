@@ -464,6 +464,22 @@ workflow {
 			CALL_VARIANTS(cohort, INDEX_REFERENCE.out)
 			CALL_FREEBAYES(cohort, INDEX_REFERENCE.out)
 
+            if (params.decompose_mnps) {
+
+                decomposition_ch = CALL_VARIANTS.out.vcf
+                    .map { vcf, csi ->
+                        tuple('bcftools', vcf, csi)
+            }
+                .mix(
+                    CALL_FREEBAYES.out.vcf
+                        .map { vcf, csi ->
+                            tuple('freebayes', vcf, csi)
+                }
+        )
+
+                DECOMPOSE_MNPS(decomposition_ch)
+}
+
 
             if (params.interval_bed){
             
