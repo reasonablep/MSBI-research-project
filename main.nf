@@ -194,7 +194,15 @@ process CALL_FREEBAYES{
 	"""
     set -euo pipefail
 
-	freebayes -f refidx/reference.fa -p 1 ${bams} | bgzip -c > freebayes.raw.vcf.gz
+    freebayes \\
+    -f refidx/reference.fa \\
+    -p 1 \\
+    -F ${params.fb_min_alt_fraction} \\
+    -C ${params.fb_min_alt_count} \\
+    -m ${params.fb_min_mapq} \\
+    -q ${params.fb_min_baseq} \\
+    ${bams} \\
+    | bgzip -c > freebayes.raw.vcf.gz
 
 	bcftools reheader -f refidx/reference.fa.fai -o freebayes.reheadered.vcf.gz freebayes.raw.vcf.gz
 
