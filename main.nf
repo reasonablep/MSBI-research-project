@@ -327,6 +327,38 @@ process REPORT_INTERVAL_VARIANTS{
 }
 
 
+process DECOMPOSE_MNPS{
+
+    tag "${caller}"
+    label 'call'
+    publishDir "{params.outdir}.decomposed", mode:'copy'
+
+    input:
+    tuple val(caller), path(vcf), path(csi)
+
+    output:
+
+    tuple val(caller),
+        path("${caller}.decomposed.vcf.gz"),
+        path("${caller}.decomposed.vcf.gz.csi"),
+        emit: vcf
+
+    path"${caller}.decomposition.log", emit: stats
+
+    """
+
+    set -euo pipefail
+
+    vt decompose_blocksub "${vcf}" -o "${caller}".decomposed.vcf 2> "${caller}.decomposition.log"
+
+    bcftools sort "${caller}.decomposed.vcf" -Oz -o "${caller}.decomposed.vcf.gz"
+
+    bcftools index --csi "${caller}.decomposed.vcf.gz"
+
+    """
+
+}
+
 workflow {
 	if (params.help){
 
