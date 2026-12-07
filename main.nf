@@ -311,7 +311,7 @@ process REPORT_INTERVAL_VARIANTS{
     path intervals
 
     output:
-    path "${caller}.interval_overlap.vcf", emit overlap_vcf
+    path "${caller}.interval_overlap.vcf", emit: overlap_vcf
 
     script:
 
@@ -430,7 +430,30 @@ workflow {
 
 				}
 			CALL_VARIANTS(cohort, INDEX_REFERENCE.out)
-			CALL_FREEBAYES(cohort, INDEX_REFERENCE.out)			
+			CALL_FREEBAYES(cohort, INDEX_REFERENCE.out)
+
+
+            if (params.interval_bed){
+            
+                intervals_ch = Channel.value(
+                file(params.interval_bed, checkIfExists: true)
+        )
+
+                interval_vcfs_ch = CALL_VARIANTS.out.vcf
+                .map { vcf, csi -> tuple('bcftools', vcf) }
+                .mix(
+                CALL_FREEBAYES.out.vcf
+                .map { vcf, csi -> tuple('freebayes', vcf) }
+        )
+    }
+
+    REPORT_INTERVAL_VARIANTS(
+        interval_vcfs_ch,
+        intervals_ch
+    )
+
+            }
+
 			if (params.gff){
 				BUILD_SNPEFF(
 					fasta,
